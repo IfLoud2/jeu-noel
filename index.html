@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jeux du réveillon</title>
+<meta name="claude:search" content="Huit jeux de soirée en français à jouer en famille avec un seul téléphone, de 3 à 12 joueurs : mots à faire deviner en trois manches, dessin, imposteur, mots interdits, bombe, votes, petit bac et loups-garous. On entre les prénoms, on choisit une boule de Noël et la page gère équipes, chronos, mots et scores. Fond rouge, branche de sapin et boules colorées.">
+<meta name="description" content="Huit jeux de soirée à jouer en famille avec un seul téléphone.">
+<meta property="og:title" content="Jeux du réveillon"><meta property="og:description" content="Huit jeux de soirée à jouer en famille avec un seul téléphone.">
+<meta name="theme-color" content="#083526">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Figtree:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light;--red:#b0122c;--deep:#7d0a1d;--fir:#0c4a36;--ink:#2b0a10;--paper:#fff8f5;--pink:#ffc2cc;--gold:#ffd25e}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;overscroll-behavior:none}
+button,.card{-webkit-user-select:none;user-select:none}
+body{margin:0;background:var(--red);color:#fff;font:500 17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font:400 clamp(34px,9vw,52px)/1.05 Shrikhand,Georgia,serif;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,7vw,40px)}
+p{margin:0;max-width:60ch}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#fir{display:block;width:100%;height:92px;position:absolute;top:0;left:0;pointer-events:none}
+main{position:relative;max-width:760px;min-height:100%;margin:auto;padding:16px 16px 40px;display:flex;flex-direction:column;gap:18px}
+.home{padding-top:104px}
+.balls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 18px;padding-top:26px}
+@media(min-width:620px){.balls{grid-template-columns:repeat(4,minmax(0,1fr))}.ball:nth-child(even){margin-top:30px}}
+@media(max-width:619px){.ball:nth-child(even){margin-top:28px}.ball:nth-child(odd){margin-bottom:28px}}
+.ball{position:relative;aspect-ratio:1;border:0;border-radius:50%;padding:12%;display:grid;align-content:center;gap:4px;text-align:center;color:var(--c);background:radial-gradient(circle at 30% 24%,#ffffffb0 0 7%,#fff0 8%),var(--p,linear-gradient(#0000,#0000)),var(--b);box-shadow:inset -14px -16px 0 #0000001f,0 12px 0 -4px #0000002e;transition:transform .15s}
+.ball:active{transform:scale(.96)}
+.ball::before{content:"";position:absolute;left:50%;top:-13px;width:26px;height:17px;margin-left:-13px;background:var(--gold);border-radius:5px 5px 0 0}
+.ball::after{content:"";position:absolute;left:50%;top:-44px;width:2px;height:31px;background:#ffffffa0}
+.ball b{font:400 clamp(18px,5.2vw,22px)/1.05 Shrikhand,Georgia,serif}
+.ball span{font-size:14px;line-height:1.2;font-weight:700}
+.ball.no{opacity:.5}
+.panel{background:var(--deep);border-radius:22px;padding:18px;display:grid;gap:12px}
+.panel h3{margin:0;font-size:18px;font-weight:800}
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.names label{display:flex;background:#ffffff1f;border-radius:12px}
+.names input{width:100%;height:46px;border:0;background:none;padding:0 0 0 14px;font-size:16px;font-weight:700}
+.names button{flex:none;width:44px;border:0;background:none;font-size:20px}
+.btn{min-height:54px;border:0;border-radius:16px;padding:10px 20px;font-weight:800;font-size:18px;background:#fff;color:var(--ink);box-shadow:0 4px 0 #00000038}
+.btn:active{transform:translateY(3px);box-shadow:none}
+.btn.g{background:var(--fir);color:#fff}.btn.l{background:#ffffff26;color:#fff;box-shadow:none;font-size:16px;min-height:46px}
+.btn.y{background:var(--gold)}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>.btn{flex:1 1 130px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.top b{font-weight:800}
+.opt{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.opt span{flex:1 1 100%;font-weight:700}
+.opt button{min-height:44px;min-width:52px;padding:6px 14px;border-radius:12px;border:2px solid #ffffff59;background:none;font-weight:700;font-size:16px}
+.opt button[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff}
+.card{background:var(--paper);color:var(--ink);border-radius:26px;padding:26px 20px;min-height:230px;display:grid;place-content:center;justify-items:center;gap:12px;text-align:center;box-shadow:0 8px 0 #00000030;flex:0 1 auto}
+.card .w{font:400 clamp(32px,10vw,54px)/1.08 Shrikhand,Georgia,serif;overflow-wrap:anywhere;color:var(--red)}
+.card ul{list-style:none;margin:0;padding:0;font-size:20px;font-weight:700;line-height:1.6}
+.bar{height:14px;border-radius:9px;background:#0000003d;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold)}
+#t{font:400 44px/1 Shrikhand,Georgia,serif;font-variant-numeric:tabular-nums}
+.list{display:grid;gap:8px}
+.list button,.list div{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:50px;padding:8px 16px;border:0;border-radius:14px;background:#ffffff1f;font-weight:700;text-align:left}
+.list .off{opacity:.5;text-decoration:line-through}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.team{background:#ffffff1f;border-radius:16px;padding:12px 16px}.team b{display:block;font-size:19px}
+canvas{display:block;width:100%;height:46vh;background:#fff;border-radius:20px;touch-action:none}
+.ink{display:flex;gap:8px;flex-wrap:wrap}.ink button:not(.btn){width:44px;height:44px;border-radius:50%;border:4px solid #ffffff59}.ink button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 3px var(--ink)}
+.bomb{width:min(56vw,230px);margin:auto;animation:sh .5s infinite alternate}@keyframes sh{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.push{margin-top:auto}
+.L{font:400 120px/1 Shrikhand,Georgia,serif;color:var(--red)}
+#pc{position:fixed;inset:0;z-index:9;background:var(--red);display:grid;place-content:center;justify-items:center;gap:20px;padding:24px;text-align:center}#pc[hidden]{display:none}#qr{background:#fff;border-radius:22px;padding:18px;width:260px;height:260px}#qr svg{display:block;width:100%;height:100%}
+</style>
+<svg id="fir" preserveAspectRatio="none" viewBox="0 0 760 92" aria-hidden="true"></svg>
+<main id="app"></main>
+<section id="pc" hidden><h1>Jeux du réveillon</h1><p>Ça se joue sur un téléphone ou une tablette. Scannez ce code avec l'appareil photo.</p><div id="qr"></div><p id="url"></p></section>
+<script>
+{
+const L=(s,d='|')=>s.trim().split(d).map(x=>x.trim());
+const EASY=L(`sapin|bougie|cadeau|chat|maison|parapluie|vélo|pizza|bonhomme de neige|étoile|banane|fourchette|lunettes|poisson|soleil|chaussette|avion|couronne|escargot|guitare|chapeau|éléphant|clé|bateau|frites|papillon|échelle|téléphone|nuage|arbre|ballon|lapin|cœur|fusée|serpent|tasse|montagne|brosse à dents|horloge|girafe|renne|gaufre|traîneau|cheminée|gant|araignée|ciseaux|cactus|tortue|train`);
+const MID=L(`bûche de Noël|aspirateur|pirate|château fort|moulin|dinosaure|camping|tracteur|astronaute|barbecue|toboggan|pingouin|sorcière|valise|feu d'artifice|casse-noisette|patins à glace|sous-marin|kangourou|pompier|télécommande|épouvantail|hélicoptère|raclette|crocodile|lave-vaisselle|magicien|phare|volcan|chaise longue|boule à neige|ascenseur|dentiste|chauve-souris|pêcheur|tire-bouchon|accordéon|igloo|labyrinthe|momie|grue|parachute|coquillage|robot|facteur|hamac|vampire|tondeuse|boussole|calendrier de l'Avent`);
+const HARD=L(`embouteillage|gueule de bois|jet-lag|belle-mère|coup de foudre|panne de courant|décalage horaire|régime|file d'attente|insomnie|vertige|crise de fou rire|grasse matinée|allergie|sieste|mal de mer|démocratie|secret|vacances ratées|gravité|coup de soleil|nostalgie|poser un lapin|avoir le trac|perdre la tête|tomber dans les pommes|donner sa langue au chat|l'écho|recyclage|déménagement|réchauffement climatique|jalousie|mensonge|bruit|courant d'air|premier rendez-vous|héritage|embarras du choix|soldes|karaoké|chasse au trésor|ronflement|poisson d'avril|somnambule|crevaison|entretien d'embauche`);
+const STARS=L(`Père Noël|Cléopâtre|Napoléon|Albert Einstein|Charlie Chaplin|Jules César|Jeanne d'Arc|Mozart|Léonard de Vinci|Tintin|Astérix|Obélix|Harry Potter|Dark Vador|James Bond|Batman|Spider-Man|Blanche-Neige|Cendrillon|Pinocchio|Mickey|Shrek|Sherlock Holmes|Zorro|Tarzan|Dracula|Robin des Bois|Peter Pan|King Kong|Godzilla|E.T.|Gaston Lagaffe|Les Schtroumpfs|Lucky Luke|Kirikou|Super Mario|Pikachu|Barbie|Jacques Brel|Eddy Merckx|Stromae|Céline Dion|Elvis Presley|Michael Jackson|Marilyn Monroe|Louis de Funès|Mister Bean|Jack Sparrow|Le Petit Prince|La Joconde|Manneken-Pis|Le roi Arthur|Picasso|Van Gogh|Christophe Colomb|Neil Armstrong|Beethoven|Zinédine Zidane|Kevin De Bruyne|Saint-Nicolas|Le Grinch|La Reine des neiges|Mary Poppins|Le Petit Chaperon rouge|Édith Piaf|Johnny Hallyday|Titeuf|Dalida|Mohamed Ali|Le Chat botté`);
+const PAIRS=L(`dinde,chapon|sapin,palmier|Père Noël,Saint-Nicolas|champagne,cidre|chocolat,caramel|raclette,fondue|chien,loup|plage,piscine|ski,snowboard|café,thé|piano,guitare|train,métro|frites,chips|mariage,anniversaire|médecin,infirmier|lune,soleil|pizza,quiche|cinéma,théâtre|bougie,lampe|neige,pluie|mer,lac|gants,écharpe|croissant,pain au chocolat|tigre,lion|vélo,trottinette|lit,canapé|roi,président|vampire,zombie|football,rugby|abeille,guêpe|miel,confiture|école,bureau|gaufre,crêpe|bière,vin|avion,hélicoptère|fromage,beurre|douche,bain|fantôme,sorcière|livre,magazine|hôtel,camping|couteau,ciseaux|huître,moule|bonhomme de neige,épouvantail|bûche,galette des rois|cadeau,surprise|barbe,moustache|parapluie,parasol|supermarché,marché|dentiste,coiffeur|montre,horloge|souris,hamster|soupe,sauce|pyjama,peignoir|grand-mère,tante|traîneau,calèche|renne,cheval|foie gras,saumon fumé|avocat,juge|Facebook,Instagram|karaoké,concert`).map(x=>x.split(','));
+const TABOO=L(`sapin:Noël,arbre,boules,guirlande,vert|bûche:dessert,Noël,gâteau,bois,crème|Père Noël:barbe,rouge,cadeau,renne,hotte|cadeau:offrir,Noël,emballer,anniversaire,papier|neige:blanc,froid,hiver,flocon,ski|champagne:bulles,bouteille,fête,vin,bouchon|frites:pomme de terre,Belgique,friture,sauce,cornet|chat:miauler,animal,chien,poil,souris|plage:sable,mer,soleil,vacances,serviette|dentiste:dent,carie,mal,bouche,fraise|vélo:pédale,roue,rouler,guidon,Merckx|pluie:eau,parapluie,tomber,mouillé,nuage|réveil:matin,sonner,dormir,heure,lever|chocolat:cacao,noir,praline,lait,manger|voiture:conduire,roue,moteur,route,volant|mariage:robe,bague,époux,église,amour|piscine:nager,eau,plonger,maillot,bassin|fantôme:drap,mort,peur,maison,hanté|pizza:Italie,fromage,tomate,four,pâte|avion:voler,pilote,aéroport,ciel,ailes|bébé:enfant,petit,pleurer,couche,naître|lunettes:yeux,voir,verres,nez,soleil|école:professeur,élève,classe,apprendre,enfant|football:ballon,but,pied,équipe,match|café:boire,noir,tasse,matin,caféine|fromage:lait,vache,souris,raclette,manger|roi:reine,couronne,royaume,Philippe,château|lune:nuit,ciel,soleil,astronaute,étoile|parapluie:pluie,ouvrir,mouillé,tenir,eau|moustache:barbe,poil,nez,lèvre,raser|téléphone:appeler,sonner,portable,écran,parler|huître:perle,mer,coquille,citron,manger|bibliothèque:livre,lire,emprunter,étagère,silence|pompier:feu,camion,rouge,échelle,éteindre|vampire:sang,dents,nuit,Dracula,ail|valise:voyage,vêtements,roulettes,vacances,bagage|sieste:dormir,après-midi,lit,repos,fatigue|miel:abeille,sucré,jaune,ruche,pot|cheminée:feu,bois,fumée,Père Noël,toit|miroir:reflet,regarder,verre,visage,glace|grand-mère:maman,vieille,famille,petit-fils,mamie|ascenseur:monter,étage,bouton,descendre,escalier|oignon:pleurer,couper,éplucher,légume,cuisine|gaufre:Bruxelles,Liège,sucre,fer,pâte|kangourou:Australie,poche,sauter,animal,bond|orage:éclair,tonnerre,pluie,foudre,ciel|pyjama:dormir,nuit,vêtement,lit,enfiler|dinde:Noël,farcie,oiseau,four,marrons|galette des rois:fève,couronne,janvier,frangipane,Épiphanie|serveur:restaurant,commande,plateau,table,pourboire|cirque:clown,chapiteau,acrobate,lion,piste|minuit:heure,douze,nuit,Cendrillon,réveillon|zombie:mort,vivant,manger,cerveau,film|jardin:fleurs,pelouse,plantes,maison,tondre|embouteillage:voiture,route,bloqué,file,heure de pointe`).map(x=>{const[a,b]=x.split(':');return[a,b.split(',')]});
+const BOMB=L(`un plat de Noël|un cadeau qu'on n'a pas envie de recevoir|une chanson de Noël|un pays d'Europe|une commune belge|une marque de voiture|un fromage|un animal à quatre pattes|un métier|une excuse pour arriver en retard|un film avec un animal|un objet dans une salle de bain|un fruit|un légume|un sport avec une balle|une capitale|un prénom de fille en M|un prénom de garçon en A|un dessert|une chose rouge|une chose qui fait du bruit|un instrument de musique|une bière|un dessin animé|un super-héros|un objet dans la cuisine|un oiseau|une chose froide|un vêtement d'hiver|un personnage de BD|une couleur|une ville de France|un chanteur ou une chanteuse francophone|une chose qu'on perd tout le temps|une phrase typique de maman|un arbre ou une fleur|une chose qui sent mauvais|un poisson ou un fruit de mer|une chose qu'on fait au lit, sage|un jeu de société|une marque de vêtements|un moyen de transport|une épice ou un condiment|une garniture de pizza|un mot qui rime avec « Noël »|un mot qui rime avec « sapin »|une chose qu'on trouve dans un sac|une langue étrangère|un insecte|un parfum de glace`);
+const WHO=L(`arrive toujours en retard au repas|finira la bûche en cachette ce soir|s'endort devant le film après le repas|a déjà réemballé un cadeau pour l'offrir à quelqu'un d'autre|pleure devant les téléfilms de Noël|survivrait le plus longtemps sur une île déserte|perdrait son téléphone dans sa propre main|ferait le pire Père Noël|deviendrait célèbre par accident|triche aux jeux de société|raconte dix fois la même histoire|parlerait à un animal comme à un humain|achète ses cadeaux le 24 décembre|dépenserait un gain au Lotto en une semaine|se perdrait avec un GPS|chante le plus faux|a le fou rire au pire moment|ferait un excellent espion|répond « j'arrive » sans avoir bougé|garderait son calme face à un ours|a le rire le plus reconnaissable|gagnerait une émission de cuisine|raterait des pâtes|donne des conseils sans les suivre|ressert tout le monde de force|partirait vivre à l'autre bout du monde demain|garde les papiers cadeaux pour l'an prochain|a la meilleure mémoire des dates gênantes|négocie même quand c'est gratuit|porterait un pull de Noël en juillet|serait élu bourgmestre|oublie ce qu'il est venu chercher dans une pièce|tombera malade juste avant la vaisselle|a le plus d'onglets ouverts dans son navigateur|envoie des messages vocaux interminables|ferait rire un douanier|sait déjà ce qu'il y a dans ses cadeaux|parle le plus fort au téléphone|a peur d'une toute petite araignée|sera encore debout à 3 h du matin`);
+const CATS=L(`Prénom|Animal|Pays ou ville|Fruit ou légume|Métier|Objet de la maison|Célébrité|Film ou série|Plat|Marque|Cadeau de Noël|Sport ou loisir|Chanson|Chose qui se boit|Partie du corps|Excuse|Vêtement|Personnage de fiction`);
+const ROUNDS=['Parle librement, sans dire un mot de la carte ni le traduire.','Un seul mot par carte. L\'équipe n\'a droit qu\'à une réponse.','Mime. Bruitages permis, paroles interdites.'];
+const RN=['Tout dire','Un seul mot','Mime'];
+const G={
+tm:{n:'Trois manches',s:'Mêmes mots, 3 règles',min:4,b:'#fff8f5',c:'#b0122c',team:1,o:[['sec','Secondes par tour',[30,45,60],45],['nb','Cartes',[20,30,40],30]],r:'Les mêmes cartes reviennent trois fois : on décrit, puis on donne un seul mot, puis on mime. L\'équipe qui en devine le plus gagne.'},
+dr:{n:'Croquis',s:'Dessiner, deviner',min:4,b:'#ffc2cc',c:'#7d0a1d',p:'repeating-linear-gradient(#fff0 0 18%,#ffffff80 18% 24%)',team:1,o:[['sec','Secondes par dessin',[60,90,120],90],['tr','Tours par équipe',[2,3,5],3],['sup','On dessine sur',['Papier','Téléphone'],'Papier']],r:'Le dessinateur choisit un mot à 1, 2 ou 3 points, puis dessine sans parler, sans lettres ni chiffres. À partir de 6 joueurs, prenez du papier : tout le monde verra mieux.'},
+im:{n:'L\'imposteur',s:'Qui bluffe ?',min:3,b:'#0c4a36',c:'#fff',p:'radial-gradient(#ffffff24 22%,#fff0 24%) 0 0/28px 28px',o:[['ni','Imposteurs',['Auto',1,2,3],'Auto'],['mo','L\'imposteur reçoit',['Rien','Un mot proche'],'Rien']],r:'Chacun découvre son mot en secret, sauf l\'imposteur. À tour de rôle, dites un seul mot en rapport avec le vôtre. Après deux tours de table, débattez et votez.'},
+tb:{n:'Mots interdits',s:'Dire sans le dire',min:4,b:'#ffd25e',c:'#5a0815',p:'repeating-linear-gradient(135deg,#ffffff59 0 9px,#fff0 9px 30px)',team:1,o:[['sec','Secondes par tour',[45,60,90],60],['tr','Tours par équipe',[2,3,5],3]],r:'Fais deviner le mot sans prononcer les cinq mots interdits. Un adversaire regarde l\'écran et signale les fautes : une faute coûte 1 point.'},
+bo:{n:'La bombe',s:'Réponds et passe',min:3,b:'#2b0a10',c:'#fff',p:'linear-gradient(#fff0 44%,#b0122c 44% 56%,#fff0 56%)',o:[['li','Vies',[1,2,3],2]],r:'Un thème s\'affiche. Donne une réponse, puis passe vite le téléphone à ton voisin. Pas de répétition. Celui qui le tient quand ça explose perd une vie.'},
+wh:{n:'Qui de nous',s:'Tout le monde vote',min:3,b:'#8fd3dd',c:'#5a0815',p:'radial-gradient(#ffffff8c 14%,#fff0 16%) 0 0/34px 34px',o:[['nq','Questions',[10,15,20],10]],r:'Lisez la question, comptez jusqu\'à trois et pointez tous quelqu\'un du doigt. Touchez le nom de la personne la plus désignée.'},
+pb:{n:'Petit bac',s:'Papier et stylos',min:2,b:'#ffc2cc',c:'#7d0a1d',p:'linear-gradient(90deg,#fff0 42%,#ffffff80 42% 58%,#fff0 58%)',o:[['sec','Secondes',[60,90,120],90],['tr','Manches',[3,5,8],5]],r:'Une lettre, six catégories : chacun écrit un mot par catégorie. 2 points si tu es seul à avoir ce mot, 1 point s\'il est partagé, 0 sinon.'},
+wo:{n:'Loups-garous',s:'Dès 7, avec meneur',min:7,b:'#fff8f5',c:'#0c4a36',p:'radial-gradient(circle at 78% 78%,#8fd3dd73 24%,#fff0 25%)',o:[],r:'Le premier meneur est tiré au sort et ne joue pas. Les loups dévorent un villageois chaque nuit ; le village élimine un suspect chaque jour.'}};
+const app=document.getElementById('app'),KEY='reveillon1';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`);
+const rnd=n=>Math.floor(Math.random()*n);
+const shuf=a=>{a=[...a];for(let i=a.length;i>1;){const j=rnd(i--);[a[i],a[j]]=[a[j],a[i]]}return a};
+let S={v:'home',pl:['Joueur 1','Joueur 2','Joueur 3','Joueur 4'],opt:{},used:{}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const DECK={EASY,MID,HARD,STARS,PAIRS,TABOO,BOMB,WHO};
+const draws=(k,n=1)=>{const out=[];while(out.length<n){if(!S.used[k]?.length)S.used[k]=shuf(DECK[k].map((_,i)=>i));out.push(DECK[k][S.used[k].pop()])}return out};
+const O=k=>S.opt[S.g+k]??G[S.g].o.find(o=>o[0]===k)[3];
+let ac;const beep=(f=880,d=.12,type='sine',v=.25)=>{try{ac??=new AudioContext();ac.resume();const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch{}};
+const buzz=()=>{beep(120,.9,'sawtooth',.4);try{navigator.vibrate?.(500)}catch{}};
+let iv,last,sec,lock;
+const stop=()=>{clearInterval(iv);iv=0;S.run=false;try{lock?.release()}catch{}lock=null};
+const start=()=>{stop();S.run=true;last=Date.now();sec=Math.ceil(S.left);beep(600,.05);
+ try{navigator.wakeLock?.request('screen').then(l=>{lock=l}).catch(()=>{})}catch{}
+ iv=setInterval(()=>{const n=Date.now();S.left-=(n-last)/1000;last=n;const c=Math.ceil(S.left);
+  if(c!==sec){sec=c;if(S.g==='bo')beep(c%2?700:560,.05,'square',.12);else if(c>0&&c<=5)beep(880,.08)}
+  const t=document.getElementById('t'),b=document.getElementById('b');if(t)t.textContent=Math.max(0,c);if(b)b.style.width=Math.max(0,S.left/S.tot*100)+'%';
+  if(S.left<=0){stop();buzz();A.timeup()}},100)};
+const T=()=>S.teams[S.t],who=()=>T().p[T().i%T().p.length];
+const go=(v,x={})=>{Object.assign(S,x,{v});render();scrollTo(0,0)};
+const B=(a,t,c='')=>`<button class="btn ${c}" data-a="${a}">${t}</button>`;
+const top_=(t='')=>`<div class="top">${B('home','Accueil','l')}<b>${t||G[S.g].n}</b></div>`;
+const clock=()=>`<div class="top"><span id="t">${Math.max(0,Math.ceil(S.left))}</span>${B('pause',S.run?'Pause':'Reprendre','l')}</div><div class="bar"><i id="b" style="width:${S.left/S.tot*100}%"></i></div>`;
+const scores=()=>`<div class="two">${S.teams.map(t=>`<div class="team"><b>${esc(t.n)} : ${t.s}</b>${t.p.map(esc).join(', ')}</div>`).join('')}</div>`;
+const mk=n=>{const N=['Les Rennes','Les Lutins','Les Flocons','Les Marrons','Les Boules','Les Bougies'],p=shuf(S.pl);S.teams=Array.from({length:n},(_,i)=>({n:N[i],p:p.filter((_,j)=>j%n===i),s:0,i:0}))};
+const nextTeam=()=>{T().i++;S.t=(S.t+1)%S.teams.length;S.done++};
+const V={
+home:()=>`<h1>Jeux du réveillon</h1><p>Un seul téléphone pour toute la table. Entrez les prénoms, puis choisissez une boule.</p>
+${S.back?B('resume','Reprendre : '+G[S.g].n,'y'):''}
+<div class="panel"><h3>${S.pl.length} joueurs</h3><div class="names">${S.pl.map((p,i)=>`<label><input id="p${i}" data-i="${i}" value="${esc(p)}" maxlength="14" aria-label="Prénom du joueur ${i+1}" autocomplete="off"><button data-a="del:${i}" aria-label="Retirer ${esc(p)}">×</button></label>`).join('')}</div>${S.pl.length<14?B('add','Ajouter un joueur','l'):''}</div>
+<div class="balls">${Object.entries(G).map(([k,g])=>`<button class="ball ${S.pl.length<g.min?'no':''}" data-a="pick:${k}" style="--b:${g.b};--c:${g.c};${g.p?`--p:${g.p}`:''}"><b>${g.n}</b><span>${S.pl.length<g.min?g.min+' joueurs min.':g.s}</span></button>`).join('')}</div>`,
+setup:()=>{const g=G[S.g],few=S.pl.length<g.min;return top_()+`<h2>${g.n}</h2><p>${g.r}</p><div class="panel">
+${g.team&&!few?`<div class="opt"><span>Équipes</span>${Array.from({length:Math.min(5,Math.floor(S.pl.length/2)-1)},(_,i)=>`<button data-a="nt:${i+2}" aria-pressed="${S.teams.length===i+2}">${i+2}</button>`).join('')}<button data-a="nt:${S.teams.length}">Mélanger</button></div>${scores().replace(/ : 0<\/b>/g,'</b>')}`:''}
+${g.o.map(([k,l,v])=>`<div class="opt"><span>${l}</span>${v.map((x,i)=>`<button data-a="opt:${k}:${i}" aria-pressed="${O(k)===x}">${x}</button>`).join('')}</div>`).join('')}
+${S.g==='wo'&&!few?`<p>${roles(S.pl.length-1).join(', ')}.</p>`:''}</div>${few?`<p>Il faut au moins ${g.min} joueurs. Vous êtes ${S.pl.length}.</p>`:B('begin','Commencer','g')}`},
+ready:()=>top_()+`${S.g==='tm'?`<h2>Manche ${S.r+1} : ${RN[S.r]}</h2><p>${ROUNDS[S.r]} Il reste ${S.deck.length} cartes.</p>`:`<h2>Tour ${Math.floor(S.done/S.teams.length)+1} sur ${O('tr')}</h2>`}
+<div class="card"><p>${esc(T().n)}</p><div class="w">${esc(who())}</div><p>${S.g==='dr'?'dessine. Toi seul regardes l\'écran.':'prend le téléphone et fait deviner.'}</p></div>${B(S.g==='dr'?'words':'play',S.g==='dr'?'Voir les mots':'C\'est parti','g')}${scores()}`,
+play:()=>{const c=S.g==='tm'?S.deck[0]:S.card;return clock()+`<div class="card">${!S.run?'<div class="w">Pause</div>':S.g==='tm'?`<div class="w">${esc(c)}</div><p>${RN[S.r]}</p>`:`<div class="w">${esc(c[0])}</div><ul>${c[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`}</div>${S.run?`${B('ok','Trouvé','g')}<div class="row">${B('skip','Passer','l')}${S.g==='tb'?B('fault','Faute, −1','l'):''}</div>`:''}<p>${S.got.length} trouvé${S.got.length>1?'s':''} pendant ce tour</p>`},
+recap:()=>top_()+`<h2>${esc(T().n)} : ${tot()>0?'+':''}${tot()}</h2><p>${S.got.length?'Touchez une carte pour l\'annuler en cas d\'erreur.':'Aucune carte trouvée, ça arrive.'}${S.bad?` Fautes : ${S.bad}.`:''}</p><div class="list">${S.got.map((g,i)=>`<button data-a="tog:${i}" class="${g.x?'off':''}">${esc(g.w)}<span>${g.x?'annulée':'+1'}</span></button>`).join('')}</div>${B('valid','Valider','g')}`,
+words:()=>top_()+`<h2>${esc(who())}, choisis</h2><p>Cache l'écran aux autres.</p><div class="list">${S.w3.map((w,i)=>B('choose:'+i,`${esc(w)}, ${i+1} point${i?'s':''}`,i===2?'y':'')).join('')}</div>${B('words','Autres mots','l')}`,
+draw:()=>clock()+(O('sup')==='Téléphone'?`<canvas id="cv" aria-label="Zone de dessin"></canvas><div class="ink">${['#2b0a10','#d11a38','#1f7a4d','#2673c9','#f0a800','#ffffff'].map(c=>`<button data-a="ink:${c}" style="background:${c}" aria-pressed="${S.ink===c}" aria-label="${{'#2b0a10':'Noir','#d11a38':'Rouge','#1f7a4d':'Vert','#2673c9':'Bleu','#f0a800':'Jaune','#ffffff':'Gomme'}[c]}"></button>`).join('')}${B('undo','Annuler','l')}</div>`:`<div class="card"><p>${esc(who())} dessine pour</p><div class="w">${esc(T().n)}</div><p>${S.pt+1} point${S.pt?'s':''} en jeu</p></div>`)+`<div class="row">${B('drawn:1','Trouvé','g')}${B('drawn:0','Raté','l')}</div>`,
+drawn:()=>top_()+`<h2>${S.win?'Trouvé !':'Raté'}</h2><div class="card"><p>Le mot était</p><div class="w">${esc(S.w3[S.pt])}</div><p>${S.win?`+${S.pt+1} pour ${esc(T().n)}`:'Pas de point'}</p></div>${B('dnext','Tour suivant','g')}${S.win?'':B('late','En fait, c\'était trouvé','l')}`,
+end:()=>{const r=[...S.teams].sort((a,b)=>b.s-a.s),w=r.filter(t=>t.s===r[0].s);return top_()+`<div class="card"><p>${w.length>1?'Égalité entre':w[0].p?'Victoire pour':'Palme pour'}</p><div class="w">${w.map(t=>esc(t.n)).join(' et ')}</div>${w.length<2&&w[0].p?`<p>${w[0].p.map(esc).join(', ')}</p>`:''}</div><div class="list">${r.map(t=>`<div>${esc(t.n)}<span>${t.s} point${Math.abs(t.s)>1?'s':''}</span></div>`).join('')}</div>${B('pick:'+S.g,'Rejouer','g')}${B('quit','Choisir un autre jeu','l')}`},
+deal:()=>{const d=S.deal[S.di];return top_()+`<div class="card">${S.sh?`<p>${esc(d.p)}</p><div class="w">${esc(d.w)}</div><p>${esc(d.h)}</p>`:`<p>Passe le téléphone à</p><div class="w">${esc(d.p)}</div><p>Les autres ne regardent pas.</p>`}</div>${S.sh?B('hide','Cacher et passer','g'):B('show','Je suis '+esc(d.p)+', voir','')}<p>${S.di+1} sur ${S.deal.length}</p>`},
+vote:()=>top_()+`<h2>${S.first?esc(S.first)+' commence':'On continue'}</h2><p>Chacun dit un mot, à tour de rôle. Puis votez et touchez la personne éliminée.</p><p>Imposteurs encore en jeu : ${S.deal.filter(d=>d.bad&&!d.x).length}</p><div class="list">${S.deal.map((d,i)=>`<button data-a="out:${i}" class="${d.x?'off':''}" ${d.x?'disabled':''}>${esc(d.p)}<span>${d.x?(d.bad?'imposteur':'innocent'):'éliminer'}</span></button>`).join('')}</div>`,
+outed:()=>{const d=S.deal[S.oi];return top_()+`<div class="card"><p>${esc(d.p)} était</p><div class="w">${d.bad?'imposteur':'innocent'}</div>${d.bad?'<p>Dernière chance : s\'il devine le mot des autres, il gagne quand même.</p>':''}</div>${d.bad?`<div class="row">${B('guess','Il a deviné','y')}${B('cont','Pas deviné','g')}</div>`:B('cont','Continuer','g')}`},
+imend:()=>top_()+`<div class="card"><p>Victoire</p><div class="w">${S.win?'des innocents':S.deal.filter(d=>d.bad).length>1?'des imposteurs':'de l\'imposteur'}</div><p>Mot : ${esc(S.pair[0])}${O('mo')!=='Rien'?`. Mot proche : ${esc(S.pair[1])}`:''}</p><p>Imposteur : ${S.deal.filter(d=>d.bad).map(d=>esc(d.p)).join(', ')}</p></div>${B('begin','Rejouer','g')}${B('quit','Choisir un autre jeu','l')}`,
+bomb:()=>top_()+(S.run?`<div class="card"><p>Cite</p><div class="w" style="font-size:clamp(28px,8vw,42px)">${esc(S.q)}</div></div><svg class="bomb" viewBox="0 0 200 200" aria-hidden="true"><path d="M128 52C140 20 165 40 176 18" fill="none" stroke="#ffd25e" stroke-width="7" stroke-linecap="round"/><path d="M176 2l5 11 12 2-9 8 3 12-11-6-11 6 3-12-9-8 12-2z" fill="#ffd25e"/><path d="M106 40l36 16-10 24-36-16z" fill="#4d1a24"/><circle cx="92" cy="124" r="70" fill="#2b0a10"/><path d="M40 112a56 56 0 0 1 40-40" stroke="#fff" stroke-width="10" stroke-linecap="round" fill="none"/></svg>`:`<h2>Prêts ?</h2><div class="list">${S.pls.map(p=>`<div class="${p.s?'':'off'}">${esc(p.n)}<span>${p.s} vie${p.s>1?'s':''}</span></div>`).join('')}</div>${B('light','Allumer la mèche','g')}`),
+boom:()=>top_()+`<h2>Boum !</h2><p>Qui tenait le téléphone ?</p><div class="list">${S.pls.map((p,i)=>p.s?`<button data-a="lose:${i}">${esc(p.n)}<span>${p.s} vie${p.s>1?'s':''}</span></button>`:'').join('')}</div>`,
+bwin:()=>top_()+`<div class="card"><p>Dernier survivant</p><div class="w">${esc(S.pls.find(p=>p.s).n)}</div></div>${B('begin','Rejouer','g')}${B('quit','Choisir un autre jeu','l')}`,
+who:()=>top_()+`<p>Question ${S.qi+1} sur ${S.qs.length}</p><div class="card"><p>Qui de nous</p><div class="w" style="font-size:clamp(26px,7vw,38px)">${esc(S.qs[S.qi])} ?</div></div><div class="two">${S.teams.map((t,i)=>B('desig:'+i,esc(t.n))).join('')}</div>${B('desig:-1','Personne, question suivante','l')}`,
+bac:()=>top_(`Manche ${S.done+1} sur ${O('tr')}`)+(S.on?clock():'')+`<div class="card">${S.on&&!S.run?'<div class="w">Pause</div>':`<div class="L">${S.on?S.let:'?'}</div><ul>${S.cats.map(c=>`<li>${c}</li>`).join('')}</ul>`}</div>${S.on?B('bacstop','Quelqu\'un a fini, stop','g'):`${B('bacgo','Tirer la lettre','g')}${B('cats','Changer les catégories','l')}`}`,
+bacs:()=>top_()+`<h2>Stop ! Lettre ${S.let}</h2><p>Mot unique : 2 points. Mot partagé : 1 point. Indiquez les points de cette manche.</p><div class="list">${S.teams.map((t,i)=>`<div>${esc(t.n)}<span class="top">${B('pt:'+i+':-1','−','l')}<b>${S.add[i]}</b>${B('pt:'+i+':1','+','l')}</span></div>`).join('')}</div>${B('bacnext','Valider','g')}`,
+night:()=>{const a=S.deal.filter(d=>!d.x),w=a.filter(d=>d.w==='Loup-garou').length,N=S.day%2===0,has=r=>a.some(d=>d.w===r);return top_()+`<h2>${N?`Nuit ${S.day/2+1}`:`Jour ${(S.day+1)/2}`}</h2><p>${esc(S.mj)}, tu es le meneur : garde l'écran pour toi.</p><div class="panel"><p>${(N?['« Le village s\'endort, fermez les yeux. »',has('Voyante')&&'« La voyante se réveille et désigne quelqu\'un. » Montre-lui son rôle en silence.','« Les loups se réveillent et choisissent une victime. »',has('Sorcière')&&'« La sorcière se réveille. » Désigne la victime : elle peut la sauver une fois, et empoisonner une fois dans la partie.','Touche ci-dessous les morts de la nuit.']:['« Le village se réveille. » Annonce les morts et leur rôle.','Si le chasseur vient de mourir, il emporte quelqu\'un avec lui.','Le village débat, puis vote.','Touche ci-dessous la personne éliminée.']).filter(Boolean).join('</p><p>')}</p></div>${w===0||w>=a.length-w?`<div class="card" style="min-height:120px"><p>Victoire</p><div class="w">${w?'des loups':'du village'}</div></div>${B('quit','Terminer','y')}`:''}<div class="list">${S.deal.map((d,i)=>`<button data-a="kill:${i}" class="${d.x?'off':''}" aria-pressed="${!!d.x}">${esc(d.p)}<span>${d.w}</span></button>`).join('')}</div>${B('phase',N?'Passer au jour':'Passer à la nuit','g')}`}
+};
+const roles=n=>{const w=n>=11?3:n>=7?2:1;const r=[...Array(w).fill('Loup-garou'),'Voyante','Sorcière'];if(n>=7)r.push('Chasseur');while(r.length<n)r.push('Villageois');return r};
+const RH={'Loup-garou':'Chaque nuit, choisis une victime avec les autres loups. Le jour, fais l\'innocent.','Voyante':'Chaque nuit, tu découvres le rôle d\'une personne.','Sorcière':'Une potion pour sauver, une pour tuer. Une seule fois chacune.','Chasseur':'Si tu meurs, tu emportes quelqu\'un.','Villageois':'Trouve les loups et convaincs les autres.'};
+const tot=()=>S.got.filter(g=>!g.x).length-S.bad;
+const solo=()=>S.pl.map(n=>({n,s:0}));
+const A={
+home(){stop();S.back=S.v;go('home')},resume(){const v=S.back;go(v,{back:null})},quit(){stop();go('home',{back:null})},
+add(){let k=1;while(S.pl.includes('Joueur '+k))k++;S.pl.push('Joueur '+k);render();const e=document.getElementById('p'+(S.pl.length-1));e.focus();e.select()},
+del(i){if(S.pl.length>2){S.pl.splice(i,1);render()}},
+pick(k){stop();S.g=k;if(G[k].team)mk(Math.max(2,S.pl.length>=9?3:2));go('setup',{back:null})},
+nt(n){mk(+n);render()},opt(k,i){S.opt[S.g+k]=G[S.g].o.find(o=>o[0]===k)[2][i];render()},
+begin(){const g=S.g;Object.assign(S,{t:0,done:0,r:0,got:[],bad:0});
+ if(g==='tm'){S.all=shuf([...draws('STARS',O('nb')/2),...draws('EASY',Math.floor(O('nb')/4)),...draws('MID',Math.ceil(O('nb')/4))]);S.all=[...new Set(S.all)];S.deck=shuf(S.all);go('ready')}
+ if(g==='dr'||g==='tb')go('ready');
+ if(g==='im'){const n=S.pl.length,k=Math.min(O('ni')==='Auto'?(n>=8?2:1):O('ni'),Math.max(1,Math.floor((n-1)/2)));S.pair=shuf(draws('PAIRS')[0]);const bad=shuf(S.pl.map((_,i)=>i)).slice(0,k),non=O('mo')==='Rien';
+  S.deal=S.pl.map((p,i)=>{const b=bad.includes(i);return{p,bad:b,w:b?(non?'Tu es l\'imposteur':S.pair[1]):S.pair[0],h:b&&non?'Écoute les autres et fais semblant de connaître le mot.':non?'Dis un mot assez clair pour tes alliés, assez vague pour l\'imposteur.':'Tu es peut-être l\'imposteur : ton mot serait alors différent.'}});S.first=S.pl[rnd(n)];go('deal',{di:0,sh:false,aft:'vote'})}
+ if(g==='bo')go('bomb',{pls:S.pl.map(n=>({n,s:O('li')})),run:false});
+ if(g==='wh')go('who',{teams:solo(),qs:draws('WHO',O('nq')),qi:0});
+ if(g==='pb')go('bac',{teams:solo(),cats:shuf(CATS).slice(0,6),on:false,lets:shuf([...'ABCDEFGHIJLMNOPRSTV'])});
+ if(g==='wo'){const p=shuf(S.pl);S.mj=p.pop();const r=shuf(roles(p.length));S.deal=S.pl.filter(x=>x!==S.mj).map((x,i)=>({p:x,w:r[i],h:RH[r[i]]}));go('deal',{di:0,sh:false,aft:'night',day:0})}},
+play(){S.got=[];S.bad=0;S.left=S.tot=O('sec');if(S.g==='tb')S.card=draws('TABOO')[0];start();go('play')},
+pause(){S.run?stop():start();render()},
+ok(){beep(1200,.08);if(S.g==='tm'){S.got.push({w:S.deck.shift()});if(!S.deck.length){stop();return go('recap')}}else{S.got.push({w:S.card[0]});S.card=draws('TABOO')[0]}render()},
+skip(){if(S.g==='tm')S.deck.push(S.deck.shift());else S.card=draws('TABOO')[0];render()},
+fault(){beep(180,.3,'sawtooth');S.bad++;S.card=draws('TABOO')[0];render()},
+tog(i){S.got[i].x=!S.got[i].x;render()},
+valid(){T().s+=tot();if(S.g==='tm')S.deck=shuf([...S.deck,...S.got.filter(g=>g.x).map(g=>g.w)]);nextTeam();
+ if(S.g==='tm'&&!S.deck.length){if(++S.r>2)return go('end');S.deck=shuf(S.all)}
+ go(S.g==='tb'&&S.done>=O('tr')*S.teams.length?'end':'ready')},
+words(){go('words',{w3:[draws('EASY')[0],draws('MID')[0],draws('HARD')[0]]})},
+choose(i){S.pt=+i;S.st=[];S.ink='#2b0a10';S.left=S.tot=O('sec');start();go('draw')},
+ink(c){S.ink=c;render()},undo(){S.st.pop();render()},
+drawn(w){stop();S.win=+w;if(S.win){T().s+=S.pt+1;beep(1200,.15)}go('drawn')},
+late(){A.drawn(1)},
+dnext(){nextTeam();go(S.done>=O('tr')*S.teams.length?'end':'ready')},
+show(){S.sh=true;render()},hide(){S.sh=false;S.di++;S.di>=S.deal.length?go(S.aft):render()},
+out(i){S.deal[i].x=true;go('outed',{oi:+i,first:''})},
+guess(){go('imend',{win:0})},
+cont(){const a=S.deal.filter(d=>!d.x),b=a.filter(d=>d.bad).length;if(!b)go('imend',{win:1});else if(b>=a.length-b)go('imend',{win:0});else go('vote')},
+light(){S.q=draws('BOMB')[0];S.left=S.tot=20+Math.random()*40;start();go('bomb')},
+lose(i){S.pls[i].s--;go(S.pls.filter(p=>p.s).length<2?'bwin':'bomb')},
+desig(i){if(i>=0)S.teams[i].s++;++S.qi>=S.qs.length?go('end'):render()},
+cats(){S.cats=shuf(CATS).slice(0,6);render()},
+bacgo(){S.let=S.lets.pop();S.on=true;S.left=S.tot=O('sec');start();render()},
+bacstop(){stop();buzz();go('bacs',{on:false,add:S.teams.map(()=>0)})},
+pt(i,d){S.add[i]=Math.min(12,Math.max(0,S.add[i]+ +d));render()},
+bacnext(){S.teams.forEach((t,i)=>t.s+=S.add[i]);S.done++;S.cats=shuf(CATS).slice(0,6);go(S.done>=O('tr')?'end':'bac')},
+kill(i){S.deal[i].x=!S.deal[i].x;render()},phase(){S.day++;go('night')},
+timeup(){if(S.v==='play')go('recap');else if(S.v==='draw')A.drawn(0);else if(S.v==='bomb')go('boom');else if(S.v==='bac')go('bacs',{on:false,add:S.teams.map(()=>0)})}
+};
+const PUB=new Set(Object.keys(A).filter(k=>k!=='timeup'));
+const render=()=>{app.className=S.v==='home'?'home':'';document.getElementById('fir').style.display=S.v==='home'?'':'none';app.innerHTML=V[S.v]();save();if(S.v==='draw')canvas()};
+const canvas=()=>{const c=document.getElementById('cv');if(!c)return;const r=c.getBoundingClientRect(),k=devicePixelRatio||1;c.width=r.width*k;c.height=r.height*k;const x=c.getContext('2d');x.lineCap=x.lineJoin='round';
+ const line=(s,i)=>{x.strokeStyle=s.c;x.lineWidth=(s.c==='#ffffff'?26:5)*k;x.beginPath();const a=s.p[Math.max(0,i-1)],b=s.p[i];x.moveTo(a[0]*c.width,a[1]*c.height);x.lineTo(b[0]*c.width,b[1]*c.height);x.stroke()};
+ S.st.forEach(s=>s.p.forEach((_,i)=>line(s,i)));let cur;const pt=e=>{const q=c.getBoundingClientRect();return[(e.clientX-q.left)/q.width,(e.clientY-q.top)/q.height]};
+ c.onpointerdown=e=>{if(!S.run)return;try{c.setPointerCapture(e.pointerId)}catch{}cur={c:S.ink,p:[pt(e)]};S.st.push(cur);line(cur,0)};
+ c.onpointermove=e=>{if(cur){cur.p.push(pt(e));line(cur,cur.p.length-1)}};c.onpointerup=c.onpointercancel=()=>{cur=null}};
+app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const[a,...x]=b.dataset.a.split(':');if(PUB.has(a))A[a](...x)});
+app.addEventListener('input',e=>{if(e.target.dataset.i){S.pl[e.target.dataset.i]=e.target.value;save()}});
+app.addEventListener('focusin',e=>{if(e.target.dataset.i&&/^Joueur \d+$/.test(e.target.value))e.target.select()});
+app.addEventListener('change',e=>{const i=e.target.dataset.i;if(!i)return;let v=e.target.value.trim()||'Joueur '+(+i+1),n=2;const base=v;while(S.pl.some((p,j)=>j!=i&&p===v))v=base+' '+n++;S.pl[i]=v;e.target.value=v;save()});
+{let d='',seed=7;const r=()=>(seed=seed*16807%2147483647)/2147483647;for(let i=0;i<420;i++){const x=i/420*780-10,y=22+10*Math.sin(x/60),a=Math.PI*(.12+.76*r()),l=26+36*r();d+=`M${x.toFixed(1)} ${(y-18*r()).toFixed(1)}l${(Math.cos(a)*l).toFixed(1)} ${(Math.sin(a)*l).toFixed(1)}`}
+document.getElementById('fir').innerHTML=`<path d="M0 0H760V26H0z" fill="#083526"/><path d="${d}" stroke="#083526" stroke-width="5" stroke-linecap="round" transform="translate(4 5)"/><path d="${d}" stroke="#12694c" stroke-width="3.2" stroke-linecap="round"/>`}
+const boot=d=>{try{const o=d?.pl?d:JSON.parse(localStorage.getItem(KEY)||'null');if(o?.pl&&V[o.v])S={...S,...o,run:false}}catch{}try{render()}catch{S={v:'home',pl:S.pl,opt:{},used:{}};render()}};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(boot):boot(hot?.data);
+if(self===top&&location.protocol.startsWith('http')){
+ navigator.serviceWorker?.register('sw.js').catch(()=>{});
+ if(!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)&&!(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1)){
+  const pc=document.getElementById('pc'),u=location.origin+location.pathname;pc.hidden=false;document.getElementById('url').textContent=u;
+  app.remove();document.getElementById('fir').remove();
+  const j=document.createElement('script');j.src='qrcode.min.js';j.onload=()=>{const q=qrcode(0,'M');q.addData(u);q.make();document.getElementById('qr').innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true})};document.head.append(j)}}
+}
+</script></body></html>
